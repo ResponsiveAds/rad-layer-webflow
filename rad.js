@@ -1,9 +1,56 @@
-/* RAD Layer page: shared runtime. Images are served from the img/ folder next to this script. */
+/* RAD Layer page: shared runtime.
+   Images live in Webflow assets (folder: "rad-layer – used by code, do not delete").
+   RL.assets maps each image name used by this script to its Webflow link. */
 (function () {
   var RL = window.RL = window.RL || {};
-  var cs = document.currentScript;
-  if (!RL.base) RL.base = cs && cs.src ? cs.src.replace(/[^\/]*$/, 'img/') : 'img/';
-  RL.img = function (p) { var A = window.RL_ASSETS; return (A && A[p]) || RL.base + p; };
+  RL.assets = {
+    'hero/background.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06cba3cc35b55fe96385_hero-background.webp',
+    'hero/banner.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e0481631893b721d95aaf_hero-banner.webp',
+    'hero/layers.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06cbcb438c04ac173ba5_hero-layers.webp',
+    'hero/scrap.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06cb6d22fb9512c980e5_hero-scrap.webp',
+    'hero/uiparts.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06cb414cf71a6cdadd5c_hero-uiparts.webp',
+    'how/banner.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06cc6d22fb9512c98116_how-banner.webp',
+    'how/edit.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06cc903890f9c2e30253_how-edit.webp',
+    'how/espiritu.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06cccb438c04ac173c3c_how-espiritu.webp',
+    'how/export.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06cca00fd60e5dee2685_how-export.webp',
+    'how/extract.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06cc1e6152de97ad7f42_how-extract.webp',
+    'how/upload.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06cc6d22fb9512c9817c_how-upload.webp',
+    'ramen/barcode.png': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06f26d22fb9512c9917a_ramen-barcode.png',
+    'ramen/bg.jpg': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06f21ae70acec4f933be_ramen-bg.jpg',
+    'ramen/bowl.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06f228fe60470f1519f7_ramen-bowl.webp',
+    'ramen/chop1.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06f2567668e3b161da0c_ramen-chop1.webp',
+    'ramen/chop2.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06f21ae70acec4f933e6_ramen-chop2.webp',
+    'ramen/design-initial.jpg': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06f228fe60470f151a07_ramen-design-initial.jpg',
+    'ramen/egg.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06f28680e95f8606bdd9_ramen-egg.webp',
+    'ramen/eggcut.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06f2ced11a5f21fa9c87_ramen-eggcut.webp',
+    'ramen/mushcut.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06f31ae70acec4f93421_ramen-mushcut.webp',
+    'ramen/mushroom-ai.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06f31fb206be877e7f50_ramen-mushroom-ai.webp',
+    'ramen/mushroom.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e06f34ac63f890e514ca7_ramen-mushroom.webp',
+    'ramen/naruto1.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e07178680e95f8606cee3_ramen-naruto1.webp',
+    'ramen/naruto2.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e0717d554fc741b0b5bcb_ramen-naruto2.webp',
+    'ramen/noodles.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e07170a1f71dfdcf3337e_ramen-noodles.webp',
+    'ramen/onion1.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e0717b673813c98a49646_ramen-onion1.webp',
+    'ramen/onion10.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e07177ce6d27864483e58_ramen-onion10.webp',
+    'ramen/onion11.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e0718546f2ec3f3125e02_ramen-onion11.webp',
+    'ramen/onion2.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e07181e6152de97ad968e_ramen-onion2.webp',
+    'ramen/onion3.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e0718a92a57bfb1fa22f3_ramen-onion3.webp',
+    'ramen/onion4.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e0718265420b79040eea2_ramen-onion4.webp',
+    'ramen/onion5.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e071839db7cf499a28c70_ramen-onion5.webp',
+    'ramen/onion6.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e0718111bd4d0ad00a0fd_ramen-onion6.webp',
+    'ramen/onion7.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e07188680e95f8606cfbc_ramen-onion7.webp',
+    'ramen/onion8.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e0719f7b6cbda880a575b_ramen-onion8.webp',
+    'ramen/repair-eggcut.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e0719265420b79040ef6b_ramen-repair-eggcut.webp',
+    'ramen/repair-mushcut.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e07198d1dd60b7a574721_ramen-repair-mushcut.webp',
+    'ramen/repair-shrimpcut.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e073d1e6152de97ada3f8_ramen-repair-shrimpcut.webp',
+    'ramen/seaweed.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e073d1e6152de97ada416_ramen-seaweed.webp',
+    'ramen/shrimp.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e073d39db7cf499a2982d_ramen-shrimp.webp',
+    'ramen/shrimpcut.webp': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e073ece1db37b7449806e_ramen-shrimpcut.webp',
+    'ramen/word-crave.png': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e073e990fba60fddd78cc_ramen-word-crave.png',
+    'ramen/word-spice.png': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e073e4270bd691f7f2cdc_ramen-word-spice.png',
+    'ramen/word-sweet.png': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e073e6d22fb9512c9af47_ramen-word-sweet.png',
+    'ramen/word-tangy.png': 'https://cdn.prod.website-files.com/6b0a039ca7726285c63226c2/6b0e073ed162ce463d2c4616_ramen-word-tangy.png'
+  };
+  RL.img = function (p) { var A = window.RL_ASSETS; return (A && A[p]) || RL.assets[p] || p; };
   RL.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('rl-js');
   // add .is-in when an element scrolls into view, remove it once it is fully out of view,
