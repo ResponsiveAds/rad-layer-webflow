@@ -12,13 +12,13 @@ Page settings → Custom code.
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=David+Libre:wght@400;500;700&family=Barlow+Condensed:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Lexend:wght@400;500;600&family=Tinos:wght@400;700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ResponsiveAds/rad-layer-webflow@v1.0.0/rad.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ResponsiveAds/rad-layer-webflow@v1.0.1/rad.css">
 <script>document.documentElement.classList.add('rl-js')</script>
 ```
 
 **Before `</body>`**
 ```html
-<script src="https://cdn.jsdelivr.net/gh/ResponsiveAds/rad-layer-webflow@v1.0.0/rad.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/ResponsiveAds/rad-layer-webflow@v1.0.1/rad.js" defer></script>
 ```
 
 These load `rad.css` and `rad.js` exactly as they are in the repo. jsDelivr compresses them when serving.
