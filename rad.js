@@ -1063,12 +1063,111 @@ document.querySelectorAll('.rad-stage').forEach(stage=>{
 })();
 
 ;
+/* RAD Layer – use-case cards: state + interactions.
+   Elements carry data-tpl-* templates ({{name}} placeholders) that are filled
+   from renderVals() whenever state changes. data-click / data-input name the
+   handler to call. Animations are pure CSS (css/use-cases.css). */
+(function () {
+  class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState(patch) { Object.assign(this.state, patch); render(); }
+  }
+
+class Component extends DCLogic {
+    constructor(p) { super(p); this.state = { rz: 'land', ar: 0, bk: 1, lo: 0, pos: 66, moved: false }; }
+    renderVals() {
+      const s = this.state;
+      const RZ = {
+        land:   { l: 84.5,  t: 106.5, w: 349, h: 215, label: '1280×800' },
+        leader: { l: 52.5,  t: 160,   w: 413, h: 108, label: '970×250' },
+        story:  { l: 167.5, t: 60,    w: 183, h: 308, label: '1080×1920' },
+        square: { l: 153,   t: 108,   w: 212, h: 212, label: '1080×1080' }
+      };
+      const on = 'opacity:1;transform:scale(1)', off = 'opacity:0;transform:scale(.94)';
+      const b = RZ[s.rz];
+      const AR = [
+        { name: 'Pink_Plant.png', r1: 'Botanical Gardens', f1: 'Poster', r2: "The Buzzing Bee's", f2: 'Banner', r3: 'Petal & Co', f3: 'Social' },
+        { name: 'David_Bust.png', r1: 'tales.co', f1: 'Cover', r2: 'History Hour', f2: 'Social', r3: 'Museum Nights', f3: 'Poster' },
+        { name: 'Sale_Banner.png', r1: 'Infolights', f1: 'Banner', r2: "Karen's Cafe", f2: 'Story', r3: 'Stationary + More', f3: 'Poster' }
+      ];
+      const a = AR[s.ar];
+      const pv = (i) => s.ar === i ? 'opacity:1;transform:none' : 'opacity:0;transform:translateY(6px)';
+      const KITS = [
+        { logo: 'PAPER CO.', head: '#f25f5c', tag: '#6ec1f5', tagText: '#111', font: "Georgia, serif" },
+        { logo: 'INFOLIGHTS', head: '#1a1aff', tag: '#f2c200', tagText: '#111', font: "'Plus Jakarta Sans', sans-serif" },
+        { logo: "Karen's Cafe", head: '#c43ad9', tag: '#3b0a0a', tagText: '#fff', font: "Georgia, serif; font-style:italic" },
+        { logo: 'STATIONARY + MORE', head: '#14a9a9', tag: '#000', tagText: '#fff', font: "'Courier New', monospace" }
+      ];
+      const k = KITS[s.bk];
+      const sel = '#2f8cff', idle = '#3a3a3a';
+      const pOn = 'border:1px solid #2f8cff;background:rgba(47,140,255,.12);color:#fff', pOff = 'border:1px solid #4a4a4a;background:#161616;color:#cfcfcf';
+      return {
+        motionClass: (this.props.motion ?? true) ? '' : 'paused',
+        rzLabel: b.label,
+        rzBoxS: 'left:' + b.l + 'px;top:' + b.t + 'px;width:' + b.w + 'px;height:' + b.h + 'px',
+        rzLandS: s.rz === 'land' ? on : off, rzLeaderS: s.rz === 'leader' ? on : off,
+        rzStoryS: s.rz === 'story' ? on : off, rzSquareS: s.rz === 'square' ? on : off,
+        pickLand: () => this.setState({ rz: 'land' }), pickLeader: () => this.setState({ rz: 'leader' }),
+        pickStory: () => this.setState({ rz: 'story' }), pickSquare: () => this.setState({ rz: 'square' }),
+        arB0: s.ar === 0 ? sel : '#444', arB1: s.ar === 1 ? sel : '#444', arB2: s.ar === 2 ? sel : '#444',
+        arP0: pv(0), arP1: pv(1), arP2: pv(2),
+        arName: a.name, arRow1: a.r1, arFmt1: a.f1, arRow2: a.r2, arFmt2: a.f2, arRow3: a.r3, arFmt3: a.f3,
+        pickPlant: () => this.setState({ ar: 0 }), pickDavid: () => this.setState({ ar: 1 }), pickSale: () => this.setState({ ar: 2 }),
+        bcLogo: k.logo, bcHead: k.head, bcTag: k.tag, bcTagText: k.tagText, bcFont: k.font,
+        bkB0: s.bk === 0 ? sel : idle, bkB1: s.bk === 1 ? sel : idle, bkB2: s.bk === 2 ? sel : idle, bkB3: s.bk === 3 ? sel : idle,
+        pickK0: () => this.setState({ bk: 0 }), pickK1: () => this.setState({ bk: 1 }), pickK2: () => this.setState({ bk: 2 }), pickK3: () => this.setState({ bk: 3 }),
+        loS0: s.lo === 0 ? 'opacity:1' : 'opacity:0', loS1: s.lo === 1 ? 'opacity:1' : 'opacity:0', loS2: s.lo === 2 ? 'opacity:1' : 'opacity:0',
+        loS3: s.lo === 3 ? 'opacity:1' : 'opacity:0', loS4: s.lo === 4 ? 'opacity:1' : 'opacity:0',
+        loP0: s.lo === 0 ? pOn : pOff, loP1: s.lo === 1 ? pOn : pOff, loP2: s.lo === 2 ? pOn : pOff, loP3: s.lo === 3 ? pOn : pOff, loP4: s.lo === 4 ? pOn : pOff,
+        pickLo0: () => this.setState({ lo: 0 }), pickLo1: () => this.setState({ lo: 1 }), pickLo2: () => this.setState({ lo: 2 }),
+        pickLo3: () => this.setState({ lo: 3 }), pickLo4: () => this.setState({ lo: 4 }),
+        pos: s.pos,
+        hintS: s.moved ? 'visibility:hidden' : '',
+        onPos: (e) => this.setState({ pos: Number(e.target.value), moved: true })
+      };
+    }
+  }
+  
+
+  const root = document.querySelector('.uc');
+  if (!root) return;
+  const comp = new Component({ motion: true });
+  let vals = {};
+  const fill = (tpl) => tpl.replace(/\{\{\s*(\w+)\s*\}\}/g, (m, k) => (vals[k] ?? ''));
+
+  function render() {
+    vals = comp.renderVals();
+    root.querySelectorAll('[data-tpl-style]').forEach((el) => el.setAttribute('style', fill(el.dataset.tplStyle)));
+    root.querySelectorAll('[data-tpl-text]').forEach((el) => { el.textContent = fill(el.dataset.tplText); });
+    root.querySelectorAll('[data-tpl-value]').forEach((el) => { if (document.activeElement !== el) el.value = fill(el.dataset.tplValue); });
+  }
+
+  root.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-click]');
+    if (t && vals[t.dataset.click]) vals[t.dataset.click](e);
+  });
+  root.addEventListener('input', (e) => {
+    const t = e.target.closest('[data-input]');
+    if (t && vals[t.dataset.input]) vals[t.dataset.input](e);
+  });
+
+  render();
+
+  // fit the fixed-size card grid to the content box (4 columns on desktop, 2 on phones)
+  const fitBox = root.querySelector('.uc-fit'), grid = root.querySelector('.uc-grid');
+  function fit() { if (!fitBox || !grid) return; const dw = window.innerWidth < 768 ? 520 : 1062; grid.style.zoom = (fitBox.clientWidth / dw).toFixed(4); }
+  fit(); window.addEventListener('resize', fit);
+  // pause the card loops while the section is off screen
+  if ('IntersectionObserver' in window) new IntersectionObserver((e) => root.classList.toggle('paused', !e[0].isIntersecting)).observe(root);
+})();
+
+;
 /* RAD Layer page: behaviours for the sections built for this page. Each block checks its own elements first. */
 (function () {
   var RL = window.RL;
 
   // ---------- scroll reveals ----------
-  RL.reveal(document.querySelectorAll('.rl-curve, .rl-tower, .rl-fade, .rl-uc__grid, .rl-cta, .rl-ft__brand'));
+  RL.reveal(document.querySelectorAll('.rl-curve, .rl-tower, .rl-fade, .rl-uc__grid, .uc-grid, .rl-cta, .rl-ft__brand'));
   RL.reveal(document.querySelectorAll('.rl-why__grid'), { rootMargin: '0px 0px -8% 0px', threshold: 0.2 });
   RL.reveal(document.querySelectorAll('.rl-tm, .rl-rise'), { rootMargin: '0px 0px -4% 0px', threshold: 0 });
 
