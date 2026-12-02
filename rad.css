@@ -1,4 +1,23 @@
 /* RAD Layer page: shared styles. Every class is prefixed rl- to stay clear of Webflow's own classes. */
+
+/* Webflow base reset (added for Webflow; not part of the design package).
+   Webflow's site stylesheet styles bare elements (body 14px/20px Arial, h1-h6, p, ul, img, label...),
+   and those rules beat the design's own zero-specificity element reset further down.
+   1) Inside our sections, put those elements back to browser defaults.
+   2) Re-apply the design's element reset at a specificity that beats Webflow.
+   Every selector here is at most one element deep, so all class-based rules below still win.
+   Keep this block at the top of the file. */
+:where(.rl-nav,.rl-s){font-size:medium;line-height:normal;color:CanvasText;box-sizing:revert}
+:where(.rl-nav,.rl-s) *{box-sizing:revert}
+:where(.rl-nav,.rl-s) :is(h1,h2,h3,h4,h5,h6){margin:revert;font-size:revert;line-height:revert;font-weight:revert}
+:where(.rl-nav,.rl-s) :is(p,ul,ol,figure,blockquote,fieldset,legend,label,figcaption){margin:revert;padding:revert;border:revert;font-size:revert;line-height:revert;font-weight:revert;display:revert;text-align:revert}
+:where(.rl-nav,.rl-s) img{max-width:revert;vertical-align:revert;display:revert;border:revert}
+:where(.rl-nav,.rl-s) svg:not(:root){overflow:revert}
+:where(.rl-nav,.rl-s) :is(button,input,optgroup,select,textarea){color:revert;font:revert;margin:revert;line-height:revert;text-transform:revert;overflow:revert}
+:where(.rl-nav,.rl-s) :is(b,strong,small,sub,sup,code,kbd,pre,samp){font-weight:revert;font-size:revert;font-family:revert;line-height:revert;vertical-align:revert;position:revert}
+:where(.rl-s) :is(h1,h2,h3,p,ul,blockquote,figure){margin:0;padding:0}
+:where(.rl-s) img{max-width:100%;display:block}
+
 .rl-s,.rr,.rh,.rx,.re,.rxc,.rad-section{font-family:"Plus Jakarta Sans",Arial,sans-serif}
 .rl-s{
   --rl-max:1200px;--rl-gutter:clamp(16px,3vw,32px);--rl-w:min(var(--rl-max),calc(100% - var(--rl-gutter)*2));
